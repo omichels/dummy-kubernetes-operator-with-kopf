@@ -1,0 +1,52 @@
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kopf-account
+  namespace: default # Adjust if your operator is in a different namespace
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: kopf-cluster-role
+rules:
+  # 1. Kopf Framework Peering (Required for operator coordination/anti-collision)
+  - apiGroups: ["kopf.dev"]
+    resources: ["kopfpeerings"]
+    verbs: ["list", "watch", "patch", "get"]
+  
+  # 2. Application: Watching and handling your Custom Resource (CR)
+  - apiGroups: ["kopf.dev"] # Replace with your CRD's API group (e.g., myapps.example.com)
+    resources: ["kappians", "kappians/status", "kopfexamples", "kopfexamples/status"] # Replace with your CR's plural name
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+
+  # 3. Application: Manipulating child resources (Adjust these based on what your operator creates/manages)
+  - apiGroups: [""] # Core API group
+    resources: ["pods", "services", "events", "persistentvolumeclaims"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+
+  - apiGroups: ["apps"]
+    resources: ["deployments", "statefulsets"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  
+  # 4. Framework: Posting events (for logging and status)
+  - apiGroups: [""] 
+    resources: ["events"]
+    verbs: ["create"]
+  # 5. Framework: Necessary for Kopf to detect and verify CRDs upon startup
+  - apiGroups: [ "apiextensions.k8s.io" ]
+    resources: [ "customresourcedefinitions" ]
+    verbs: [ "get", "list", "watch" ]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: kopf-binding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: kopf-cluster-role # Name of the ClusterRole defined above
+subjects:
+- kind: ServiceAccount
+  name: kopf-account # Name of the ServiceAccount defined above
+  namespace: default # Must match the ServiceAccount's namespace

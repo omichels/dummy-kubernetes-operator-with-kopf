@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kopf-operator # 1. Replace with your operator's name
+  namespace: default          # 2. Adjust the namespace if needed
+spec:
+  # Kopf operators must run with exactly one replica to prevent collisions.
+  replicas: 1
+  # The 'Recreate' strategy ensures that if the existing pod fails/dies, 
+  # a new one is created, but no two pods run simultaneously during updates.
+  strategy:
+    type: Recreate 
+  selector:
+    matchLabels:
+      application: kopf-operator
+  template:
+    metadata:
+      labels:
+        application: kopf-operator
+    spec:
+      # 3. Reference the ServiceAccount with RBAC permissions
+      serviceAccountName: kopf-account
+      containers:
+      - name: operator
+        # 4. Replace with your actual operator image and tag
+        image: registry.docker.com/olivermichelsbechtle/kappians:v7
+        # The command to run the operator (assuming your handlers are in handlers.py)
+        args: ["kopf", "run", "/src/src/handle.py", "--verbose"]
+        imagePullPolicy: Always
