@@ -11,13 +11,13 @@ metadata:
   name: kopf-cluster-role
 rules:
   # 1. Kopf Framework Peering (Required for operator coordination/anti-collision)
-  - apiGroups: ["kopf.dev"]
+  - apiGroups: ["crd.k8s.appian.com"]
     resources: ["kopfpeerings"]
     verbs: ["list", "watch", "patch", "get"]
   
   # 2. Application: Watching and handling your Custom Resource (CR)
-  - apiGroups: ["kopf.dev"] # Replace with your CRD's API group (e.g., myapps.example.com)
-    resources: ["kappians", "kappians/status", "kopfexamples", "kopfexamples/status"] # Replace with your CR's plural name
+  - apiGroups: ["crd.k8s.appian.com"] # Replace with your CRD's API group (e.g., myapps.example.com)
+    resources: ["appians", "appians/status", "kopfexamples", "kopfexamples/status"] # Replace with your CR's plural name
     verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
 
   # 3. Application: Manipulating child resources (Adjust these based on what your operator creates/manages)

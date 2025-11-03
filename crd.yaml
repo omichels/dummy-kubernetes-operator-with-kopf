@@ -2,14 +2,14 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: kappians.kopf.dev
+  name: appians.crd.k8s.appian.com
 spec:
   scope: Namespaced
-  group: kopf.dev
+  group: crd.k8s.appian.com
   names:
-    kind: Kappian
-    plural: kappians
-    singular: kappian
+    kind: appian
+    plural: appians
+    singular: appian
     shortNames:
       - kap
   versions:

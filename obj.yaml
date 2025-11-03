@@ -1,5 +1,5 @@
 # A demo custom resource for the Kopf example operators.
-apiVersion: kopf.dev/v1
+apiVersion: crd.k8s.appian.com/v1
 kind: Kappian
 metadata:
   name: kappian-example-1
