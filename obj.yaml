@@ -1,8 +1,8 @@
 # A demo custom resource for the Kopf example operators.
 apiVersion: crd.k8s.appian.com/v1
-kind: Kappian
+kind: appian
 metadata:
-  name: kappian-example-1
+  name: appian-example-1
   labels:
     somelabel: somevalue
   annotations:

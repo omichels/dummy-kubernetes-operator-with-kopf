@@ -8,7 +8,7 @@ logger = logging.getLogger(__name__)
 # Define the Custom Resource (CR) the operator will watch.
 # NOTE: This assumes you have already created a CRD for the 'kappians.v1.crd.k8s.appian.com' group/kind.
 API_GROUP = 'crd.k8s.appian.com'
-CR_PLURAL = 'kappians'
+CR_PLURAL = 'appians'
 
 @kopf.on.create(API_GROUP, CR_PLURAL)
 def create_pod_and_pvc_on_kappian_create(spec, name, namespace, logger, **kwargs):

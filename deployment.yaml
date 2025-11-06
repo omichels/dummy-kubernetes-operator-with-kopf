@@ -23,7 +23,8 @@ spec:
       containers:
       - name: operator
         # 4. Replace with your actual operator image and tag
-        image: registry.docker.com/olivermichelsbechtle/kappians:v7
+        image: registry.docker.com/olivermichelsbechtle/appian-dummy-opeator:latest
         # The command to run the operator (assuming your handlers are in handlers.py)
         args: ["kopf", "run", "/src/src/handle.py", "--verbose"]
         imagePullPolicy: Always
+
